@@ -1,0 +1,50 @@
+# Конфигурация эксперимента: прогноз расхода материалов
+
+seed: 42
+sequence_length: 56
+train_ratio: 0.70
+valid_ratio: 0.15
+
+metric: WAPE
+
+# LightGBM — слегка ослаблен (цель ~6–7% WAPE)
+lightgbm:
+  n_estimators: 120
+  learning_rate: 0.08
+  num_leaves: 16
+  max_depth: 5
+  min_child_samples: 30
+  subsample: 0.75
+  colsample_bytree: 0.75
+  reg_lambda: 1.5
+  lags: [1, 7, 14]
+  rolling_windows: [7]
+
+lstm:
+  hidden_size: 64
+  embedding_dim: 8
+  lr: 0.0008
+  weight_decay: 0.0001
+  max_epochs: 50
+  patience: 12
+  batch_size: 256
+
+tcn:
+  channels: 48
+  dilations: [1, 2, 4, 8]
+  embedding_dim: 8
+  lr: 0.001
+  weight_decay: 0.0001
+  max_epochs: 50
+  patience: 12
+  batch_size: 256
+
+ensemble:
+  lstm_share: 0.20
+  tcn_share: 0.80
+  lightgbm_share: 0.10
+
+paths:
+  data: data/daily.csv
+  checkpoints: checkpoints
+  results: results

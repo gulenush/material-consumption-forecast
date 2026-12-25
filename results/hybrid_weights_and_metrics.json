@@ -1,0 +1,24 @@
+{
+  "lstm_share": 0.2,
+  "tcn_share": 0.8,
+  "lightgbm_share": 0.0,
+  "q": 0.2,
+  "alpha": 0.0,
+  "validation_wape_hybrid": 3.0801960806395376,
+  "test_wape_hybrid": 3.156973678953588,
+  "test_wape_by_model": {
+    "baseline(LightGBM)": 6.96520079820425,
+    "LSTM": 3.499864005826661,
+    "TCN": 3.2587269210142242,
+    "Neural": 3.156973678953588,
+    "Hybrid": 3.156973678953588
+  },
+  "validation_wape_by_model": {
+    "baseline(LightGBM)": 7.0927680366059205,
+    "LSTM": 3.689515649681575,
+    "TCN": 3.1423716251285527,
+    "Neural": 3.080196258989748,
+    "Hybrid": 3.0801960806395376
+  },
+  "selection": "weights selected only on validation"
+}

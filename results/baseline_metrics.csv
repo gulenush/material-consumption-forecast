@@ -1,0 +1,2 @@
+model,validation_wape_pct,validation_mae_t,validation_rmse_t,test_wape_pct,test_mae_t,test_rmse_t
+baseline(LightGBM),7.0927680366059205,11.065645819698606,21.211786145000104,6.96520079820425,10.83025332472779,20.9070810000885
